@@ -1,0 +1,22 @@
+# Local builds and game profiles
+/AimForge.exe
+/profile/
+/src/operator.bin
+/src/*.tmp
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+.vs/
+Thumbs.db
+.DS_Store
+
+# The test renderer creates hundreds of images and isolated game profiles.
+/checks/*
+!/checks/*.cmd
+!/checks/*.cs
+!/checks/encode450.py
+!/checks/comparison450.png
+!/checks/lobby.png
+!/checks/ridge.png
+!/checks/running450.mp4
+!/checks/stride450.mp4

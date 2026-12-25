@@ -1,4 +1,48 @@
 # AIMFORGE
+
+**岚川行动 4.50** · Windows x64 本地单人射击游戏
+
+[下载 Windows 便携包](https://github.com/thegravity2006-ctrl/AIMFORCE/raw/refs/heads/main/AimForge-Windows-x64.zip) · [操作说明](./使用说明.txt) · [开发记录](./开发记录.md) · [跑步实机视频](./checks/running450.mp4) · [新旧步态慢放对比](./checks/stride450.mp4)
+
+解压 ZIP 后双击 `AimForge.exe`。建议使用 64 位 Windows 10 或 11、.NET Framework 4.8 和支持 DirectX 11 的显卡。运行游戏无需安装 Blender 或 .NET SDK。
+
+![岚川行动的出发准备界面](./checks/lobby.png)
+
+## 开始游戏
+
+- 在仓库拖动装备完成配装，进入普通或机密对局。也可前往靶场练习。
+- 按 **F** 拾取或搜索，按 **Tab** 管理随身物品，滚轮切换武器。按 **M** 标记路线，地图打开时对局继续。
+- 按 **B** 切换自动奔跑，按 **V** 切换人称，按住 **Q** 自由观察。撤离时寻找绿色烟柱。
+
+## 从源码构建
+
+安装 .NET SDK 7 或更新版本。在项目根目录用 PowerShell 运行以下命令。
+
+```powershell
+.\src\build.cmd
+.\AimForge.exe
+```
+
+首次构建会从 `src/operator.bin.zip` 解压并校验人物网格，生成 `src/operator.bin`。已有的本地导出会保留。需要恢复随仓库提供的网格时，先将已有文件移出该目录再重新构建。模型源文件和导出脚本见 [开发说明](./src/开发说明.txt)。
+
+## 验证
+
+```powershell
+Start-Process .\AimForge.exe -ArgumentList '--check' -Wait
+Start-Process .\AimForge.exe -ArgumentList '--window-check' -Wait
+.\checks\sample.cmd
+.\checks\RouteSamples.exe
+.\checks\sprint.cmd
+.\checks\SprintSamples.exe
+```
+
+前两项会分别生成 `checks/log.txt` 和 `checks/window.txt`，窗口测试使用模拟输入。地图和步态测试在终端输出采样结果。游戏包的 SHA-256 为 `CC6CCCF4C9C1B08872F81477BEAEA1CFCF6104FE9092BF6DD97B92BB9AC21830`。
+
+![山坡地形实机截图](./checks/ridge.png)
+
+<details>
+<summary>4.50 版本说明与操作细节</summary>
+
 AimForge 4.50  ·  岚川行动
 冲刺上坡收脚、下坡屈膝，急停时腾空脚顺势回落。持续前冲时左右换向略有缓冲，松开移动键仍立即停步。按 V 切至第三人称，按住 Q 转到侧面可查看步态。
 开放式头盔增加下颌软垫、织带和侧扣。在靶场切换至第三人称，露出面部后按住 Q 转动视角可查看。
@@ -17,3 +61,5 @@ AimForge 4.50  ·  岚川行动
 角色与巡逻兵的耳廓、鼻翼和鬓角已细化。在仓库可旋转自己的角色模型。在靶场按 H 露出面部，按 J 取下头盔，按住 Q 转动视角。
 跑动转弯时支撑脚保持在原地，横移转后退时髋部平滑转向，松键后两脚依次收步。上下坡和横穿山坡时，鞋底贴合地势，身体随坡度调整重心。按 B 自动奔跑，V 切换第一或第三人称，按住 Q 可独立转动视角。丘陵起伏增加，M 地图等高线随本局地形生成。
 Windows x64  /  本地单人版
+
+</details>

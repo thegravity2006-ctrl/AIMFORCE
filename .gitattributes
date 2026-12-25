@@ -1,0 +1,8 @@
+* -text
+*.cs diff=csharp
+*.blend binary
+*.bin binary
+*.zip binary
+*.mp4 binary
+*.ico binary
+*.png binary
